@@ -1,7 +1,7 @@
-package com.example.LLM_Routing.backend.controller;
+package com.example.slackpush.controller;
 
-import com.example.LLM_Routing.backend.dto.ApiResponseDto;
-import com.example.LLM_Routing.backend.dto.MeetingDto;
+import com.example.slackpush.dto.ApiResponseDto;
+import com.example.slackpush.dto.MeetingDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-package com.example.LLM_Routing.backend.enums;
+package com.example.slackpush.enums;
 
 public enum EventType {
 

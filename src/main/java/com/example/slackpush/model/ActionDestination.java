@@ -1,4 +1,4 @@
-package com.example.LLM_Routing.backend.model;
+package com.example.slackpush.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
-import com.example.LLM_Routing.backend.enums.ActionDestinationStatus;
-import com.example.LLM_Routing.backend.enums.ActionDestinationType;
+import com.example.slackpush.enums.ActionDestinationStatus;
+import com.example.slackpush.enums.ActionDestinationType;
 import java.time.LocalDateTime;
 import java.util.UUID;
 

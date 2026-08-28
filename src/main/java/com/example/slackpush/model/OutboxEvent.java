@@ -1,7 +1,7 @@
-package com.example.LLM_Routing.backend.model;
+package com.example.slackpush.model;
 
-import com.example.LLM_Routing.backend.enums.EventType;
-import com.example.LLM_Routing.backend.enums.OutboxEventStatus;
+import com.example.slackpush.enums.EventType;
+import com.example.slackpush.enums.OutboxEventStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,4 +1,4 @@
-package com.example.LLM_Routing.backend.dto;
+package com.example.slackpush.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

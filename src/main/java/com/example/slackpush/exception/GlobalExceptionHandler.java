@@ -1,6 +1,6 @@
-package com.example.LLM_Routing.backend.exception;
+package com.example.slackpush.exception;
 
-import com.example.LLM_Routing.backend.dto.ApiResponseDto;
+import com.example.slackpush.dto.ApiResponseDto;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.example.LLM_Routing.backend;
+package com.example.slackpush;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
