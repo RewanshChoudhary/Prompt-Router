@@ -12,14 +12,13 @@ import org.springframework.http.HttpStatusCode;
 @AllArgsConstructor
 public class ApiResponseDto<T> {
 
-    private HttpStatusCode status;
+
     private String message;
     private T data;
 
 
     public static <T> ApiResponseDto<T> success(T data) {
         return ApiResponseDto.<T>builder()
-                .status(HttpStatusCode.valueOf(200))
                 .message("Success")
                 .data(data)
                 .build();
@@ -27,7 +26,7 @@ public class ApiResponseDto<T> {
 
     public static <T> ApiResponseDto<T> success(T data, String message) {
         return ApiResponseDto.<T>builder()
-                .status(HttpStatusCode.valueOf(200))
+
                 .message(message)
                 .data(data)
                 .build();
@@ -35,7 +34,7 @@ public class ApiResponseDto<T> {
 
     public static <T> ApiResponseDto<T> error(HttpStatusCode status, String message) {
         return ApiResponseDto.<T>builder()
-                .status(status)
+
                 .message(message)
                 .build();
     }
