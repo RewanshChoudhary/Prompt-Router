@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.util.Date;
 import java.util.stream.Collectors;
 
 @Service
@@ -26,7 +27,11 @@ public class JwtService {
     private String refreshExpirationMs;
 
 
-    public String generateToken(UserDetails user){
+    public String generateAccessToken(UserDetails user){
+        return buildToken(user);
+
+    }
+    public String generateRefreshToken(UserDetails user){
         return buildToken(user);
 
     }
@@ -37,7 +42,8 @@ public class JwtService {
                 .collect(Collectors.joining(","));
         return Jwts.builder()
                 .claim("roles",roles)
-                .signWith(getSigningKey(),Jwts.SIG.HS256);
+                .signWith(getSigningKey(),Jwts.SIG.HS256).compact();
+
 
     }
     public SecretKey getSigningKey(){
@@ -45,7 +51,9 @@ public class JwtService {
 
     }
     public boolean isExpired(String token){
-        return parseClaims(token)
+        return parseClaims(token).getExpiration().before(new Date());
+
+
     }
     public Claims parseClaims(String token){
         return Jwts.parser().verifyWith(getSigningKey())
@@ -54,7 +62,14 @@ public class JwtService {
                 .getPayload();
 
     }
-    public String verifyToken(String token){
+    public String extractUsername(String token){
+        return parseClaims(token).getSubject();
+
+    }
+    public boolean isTokenValid(String token,UserDetails user){
+        String username=extractUsername(token);
+
+        return username.equals(user.getUsername()) && !isExpired(token);
 
     }
 }

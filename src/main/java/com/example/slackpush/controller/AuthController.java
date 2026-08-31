@@ -5,6 +5,7 @@ import com.example.slackpush.dto.AuthResponseDto;
 import com.example.slackpush.dto.LoginRequestDto;
 import com.example.slackpush.enums.Role;
 import com.example.slackpush.model.User;
+import com.example.slackpush.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,22 +22,37 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/auth")
 public class AuthController {
     private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
 
 
 
-    @PostMapping("/api/auth/register")
+
+    @PostMapping("/register")
     public ResponseEntity<ApiResponseDto<String>> register(@Valid @RequestBody  LoginRequestDto request){
         User user= User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(Role.USER)
                 .build();
+        userRepository.save(user);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponseDto<>("User registered",""));
 
 
 
 
     }
-    @PostMapping()
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponseDto<String>> login(@Valid @RequestBody LoginRequestDto request){
+        User user=User.builder()
+                .email(request.getEmail())
+                .password(request.getPassword())
+                .role(Role.USER)
+                .build();
+
+
+
+
+    }
 
 }
