@@ -1,1 +1,22 @@
-FROM java:
+from eclipse-temurin:25-jre
+
+WORKDIR /app
+COPY .mvn .mvn/
+
+COPY mvnw pom.xml ./
+
+RUN ./mvnw dependency:go-offline
+
+COPY src ./src
+
+RUN ./mvnw clean package -DskipTests
+
+FROM eclipse-temurin:25-jre AS runtime
+
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
+
+
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]
