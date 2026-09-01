@@ -8,10 +8,10 @@
 		<version>4.1.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.example.LLM-Routing</groupId>
+	<groupId>com.example.Temp-push</groupId>
 	<artifactId>backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>Temp-push</name>
 	<description/>
 	<url/>
 	<licenses>
