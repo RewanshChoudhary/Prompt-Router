@@ -2,6 +2,7 @@ package com.example.slackpush.model;
 
 import com.example.slackpush.enums.Role;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -13,9 +14,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
-@Builder
+
 @Entity
 @Data
+@Builder
+@AllArgsConstructor
 @RequiredArgsConstructor
 public class User implements UserDetails {
     @Id

@@ -21,27 +21,28 @@ public class JwtService {
     @Value("jwt.signing.secretkey")
     private String secretKey;
     @Value("jwt.access-expiration-ms")
-    private String accessExpirationMs;
+    private long accessExpirationMs;
 
     @Value("jwt.refresh-expiration-ms")
-    private String refreshExpirationMs;
+    private long refreshExpirationMs;
 
 
     public String generateAccessToken(UserDetails user){
-        return buildToken(user);
+        return buildToken(user,accessExpirationMs);
 
     }
     public String generateRefreshToken(UserDetails user){
-        return buildToken(user);
+        return buildToken(user,refreshExpirationMs);
 
     }
 
-    public String buildToken(UserDetails user){
+    public String buildToken(UserDetails user,long expirationTimeMs){
         String roles=user.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.joining(","));
         return Jwts.builder()
                 .claim("roles",roles)
+                .expiration(new Date(System.currentTimeMillis()+expirationTimeMs))
                 .signWith(getSigningKey(),Jwts.SIG.HS256).compact();
 
 

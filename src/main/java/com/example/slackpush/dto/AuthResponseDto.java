@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class AuthResponseDto {
-    private String authToken;
+    private String refreshToken;
     private String accessToken;
 }
