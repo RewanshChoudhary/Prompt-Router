@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 @Builder
 
 public class MeetingDto {
+
     @NotNull
     @Size(min=3,max=300)
     private String title;
